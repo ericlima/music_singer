@@ -1,0 +1,18 @@
+Prepare-se para cantar...|0.05|4000
+Glória, glória, aleluia!|0.1|4000
+Glória, glória, aleluia!|0.1|4000
+Glória, glória, aleluia!|0.1|4000
+Vencendo vem Jesus!|0.1|5000
+(Instrumental)|0.05|4000
+Já refulge a glória eterna|0.1|4000
+De Jesus o Rei dos reis|0.1|4000
+Breve os reinos deste mundo|0.1|4000
+Seguirão as suas leis!|0.1|4000
+Os sinais da sua vinda|0.1|4000
+Mais se mostram cada vez|0.1|4000
+Vencendo vem Jesus!|0.1|5000
+Glória, glória, aleluia!|0.1|4000
+Glória, glória, aleluia!|0.1|4000
+Glória, glória, aleluia!|0.1|4000
+Vencendo vem Jesus!|0.05|6000
+Fim|0.1|2000

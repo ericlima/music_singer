@@ -1,0 +1,19 @@
+{
+    "Tipo": "Desktop",
+    "linguagem": "python 3",
+    "framework": "tkinter",
+    "fullscreen": "yes",
+    "readme": "criar um readme.me com instrucoes de como utilizar",
+    "requisitos": {
+        "objetivos": "uma aplicação que projete a letra de uma musica e que possa ser utilizada para acompanhamento como cantor",
+        "formato": [
+            "deve mostrar o trecho da musica centralizado ao centro da tela tanto horizontalmente quanto verticalmente",
+            "deve fazer scroll da letra para cima mantendo a letra que ja foi cantada em uma cor dois tons abaixo, quase transparente",
+            "a frase centralizada deve preencher pelo menos 20% verticalmente e manter a proporção horizontalmente",
+            "o fundo deve ser preto",
+            "a cor das letras ao centro deve ser branco",
+            "quero poder modificar a velocidade de cada linha da musica",
+            "deve ser possivel especificar um arquivo txt com a letra a ser acompanhada"
+        ]
+    }
+}
