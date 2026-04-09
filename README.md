@@ -53,4 +53,17 @@ Refrão mais animado e rápido|0.3|2000
 - **Velocidade**: Padrão é `0.1`. Quanto maior, mais rápido a letra corre para o centro da tela.
 - **Milissegundos**: Padrão é `3000`. Define o tempo que a letra fica parada na tela quando a reprodução automática (tecla `P`) estiver rodando.
 
+## 🔨 Como Gerar o Executável (.exe)
+Caso queira compartilhar a aplicação com outras pessoas sem que elas precisem instalar o Python, você pode transformá-la em um executável!
+
+1. Instale a biblioteca `pyinstaller`:
+   ```bash
+   pip install pyinstaller
+   ```
+2. Na pasta do projeto, rode o comando abaixo para gerar um arquivo `.exe` único e sem a janela preta do terminal:
+   ```bash
+   pyinstaller --noconsole --onefile main.py
+   ```
+3. Aguarde o processo finalizar. O seu arquivo executável (chamado `main.exe`) estará pronto e salvo dentro da subpasta `dist/` que foi criada! Você pode copiar e enviar esse `.exe` para qualquer computador.
+
 Divirta-se cantando! 🎤
