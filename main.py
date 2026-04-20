@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import font
 import sys
 from tkinter import filedialog
+from tkinter import simpledialog
 
 class LyricsPrompter:
     def __init__(self, root):
@@ -22,30 +23,57 @@ class LyricsPrompter:
         
         # Load lyrics from file
         file_path = None
+        self.group_size = 1
+        
         if len(sys.argv) > 1:
             file_path = sys.argv[1]
+            if len(sys.argv) > 2:
+                try:
+                    self.group_size = int(sys.argv[2])
+                except:
+                    pass
         else:
             file_path = filedialog.askopenfilename(
                 parent=self.root,
                 title="Selecione o arquivo da letra (.txt)",
                 filetypes=[("Text Files", "*.txt"), ("All Files", "*.*")]
             )
+            if file_path:
+                sz = simpledialog.askinteger(
+                    "Agrupamento",
+                    "Listar de quantas em quantas linhas?",
+                    parent=self.root,
+                    minvalue=1,
+                    maxvalue=20,
+                    initialvalue=1
+                )
+                if sz:
+                    self.group_size = sz
             
         if file_path:
             try:
                 with open(file_path, 'r', encoding='utf-8') as f:
-                    for line in f.readlines():
-                        line = line.strip()
-                        if line:
+                    raw_lines = [l.strip() for l in f.readlines() if l.strip()]
+                    
+                    for i in range(0, len(raw_lines), self.group_size):
+                        chunk = raw_lines[i:i+self.group_size]
+                        text_parts = []
+                        total_duration = 0
+                        avg_speed = 0
+                        
+                        for line in chunk:
                             parts = line.split('|')
-                            text = parts[0].strip()
+                            text_parts.append(parts[0].strip())
                             speed = float(parts[1]) if len(parts) > 1 else 0.1
                             duration_ms = int(parts[2]) if len(parts) > 2 else 3000
-                            self.lyrics.append({
-                                "text": text,
-                                "speed": speed,
-                                "duration_ms": duration_ms
-                            })
+                            avg_speed += speed
+                            total_duration += duration_ms
+                            
+                        self.lyrics.append({
+                            "text": "\n".join(text_parts),
+                            "speed": avg_speed / len(chunk),
+                            "duration_ms": total_duration
+                        })
             except Exception as e:
                 print(f"Erro ao ler o arquivo: {e}")
                 
@@ -70,7 +98,8 @@ class LyricsPrompter:
         self.font_small = font.Font(family="Arial", size=small_size)
         
         # Keep distance between lines matching the large size proportion
-        self.line_spacing = int(self.height * 0.3)
+        # Increase the spacing based on how many lines are grouped together
+        self.line_spacing = int(self.height * 0.3) + int(large_size * 0.8 * (self.group_size - 1))
         
         self.items = []
         for i, line_data in enumerate(self.lyrics):
